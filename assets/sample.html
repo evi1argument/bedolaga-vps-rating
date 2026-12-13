@@ -1,0 +1,114 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Устойчивость места</title><style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#05100b;
+    --bg2:#081a12;
+    --green:#22c55e;
+    --green-b:#4ade80;
+    --green-d:#15803d;
+    --ink:#ffffff;
+    --mute:#7da894;
+  }
+  body{
+    width:1280px; height:640px; overflow:hidden;
+    background:
+      radial-gradient(900px 520px at 78% 46%, rgba(34,197,94,.16), transparent 62%),
+      radial-gradient(700px 500px at 8% 8%, rgba(34,197,94,.07), transparent 60%),
+      linear-gradient(145deg, var(--bg) 0%, var(--bg2) 55%, #04100a 100%);
+    font-family:'Segoe UI',system-ui,Arial,sans-serif;
+    color:var(--ink); position:relative;
+  }
+  /* сетка точек — «карта мира» из референса */
+  .dots{
+    position:absolute; inset:0;
+    background-image:radial-gradient(rgba(34,197,94,.30) 1.15px, transparent 1.15px);
+    background-size:17px 17px;
+    -webkit-mask-image:radial-gradient(760px 430px at 66% 48%, #000 38%, transparent 76%);
+            mask-image:radial-gradient(760px 430px at 66% 48%, #000 38%, transparent 76%);
+    opacity:.55;
+  }
+  .scan{
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 4px);
+  }
+  /* уголки-рамки */
+  .corner{position:absolute; width:46px; height:46px; border:2px solid rgba(34,197,94,.55);}
+  .c1{top:26px; left:26px; border-right:0; border-bottom:0;}
+  .c2{bottom:26px; left:26px; border-right:0; border-top:0;}
+  .c3{top:26px; right:26px; border-left:0; border-bottom:0;}
+  .c4{bottom:26px; right:26px; border-left:0; border-top:0;}
+  .pix{position:absolute; width:7px; height:7px; background:var(--green); opacity:.85;}
+
+  .wrap{position:relative; z-index:3; height:100%; display:flex; align-items:center;
+        padding:0 72px; gap:44px;}
+  .left{width:700px;}
+
+  .kicker{
+    display:flex; align-items:center; gap:11px;
+    font-family:Consolas,'Courier New',monospace; font-size:16.5px; letter-spacing:.24em;
+    color:var(--green-b); text-transform:uppercase; margin-bottom:26px;
+  }
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--green);
+       box-shadow:0 0 12px var(--green);}
+
+  h1{font-size:94px; line-height:1.0; padding-top:6px; font-weight:800; letter-spacing:-.035em;}
+  h1 .g{
+    display:block;
+    background:linear-gradient(95deg,var(--green-b),var(--green) 45%,var(--green-d));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .tag{
+    margin-top:24px;
+    font-family:Consolas,'Courier New',monospace; font-size:17px; letter-spacing:.2em;
+    color:var(--mute); text-transform:uppercase;
+  }
+
+  .stats{display:flex; gap:46px; margin-top:34px;}
+  .stat .n{font-size:40px; font-weight:800; line-height:1; color:#fff;}
+  .stat .n small{font-size:20px; color:var(--green-b); font-weight:700;}
+  .stat .l{font-family:Consolas,monospace; font-size:12.5px; letter-spacing:.17em;
+           color:var(--mute); text-transform:uppercase; margin-top:9px;}
+
+  .src{
+    margin-top:40px; display:inline-flex; align-items:center; gap:13px;
+    border:1.6px solid rgba(34,197,94,.5); border-radius:13px;
+    padding:13px 24px; background:rgba(34,197,94,.07);
+    font-family:Consolas,monospace; font-size:17px; letter-spacing:.07em; color:#d6ffe9;
+  }
+
+  /* правая часть — рейтинговая шкала */
+  .panel{flex:1; display:flex; flex-direction:column; justify-content:center; gap:15px;}
+  .row{display:flex; align-items:center; gap:14px;}
+  .nm{width:132px; text-align:right; font-family:Consolas,monospace;
+      font-size:14.5px; color:#cfeee0; letter-spacing:.04em;}
+  .track{flex:1; height:15px; border-radius:8px; background:rgba(255,255,255,.07);
+         overflow:hidden; position:relative;}
+  .fill{height:100%; border-radius:8px;
+        background:linear-gradient(90deg,var(--green-d),var(--green) 55%,var(--green-b));
+        box-shadow:0 0 16px rgba(34,197,94,.45);}
+  .fill.bad{background:linear-gradient(90deg,#7f1d1d,#dc2626 60%,#f87171);
+            box-shadow:0 0 16px rgba(220,38,38,.35);}
+  .pc{width:46px; font-family:Consolas,monospace; font-size:14px; color:var(--mute);}
+  .phead{font-family:Consolas,monospace; font-size:12.5px; letter-spacing:.2em;
+         color:var(--mute); text-transform:uppercase; margin-bottom:6px; padding-left:146px;}
+
+body{height:320px}
+.wrap{padding:0 66px;display:grid;grid-template-columns:37% 1fr;gap:40px}
+h1{font-size:58px;line-height:1.04}.kicker{font-size:19px;margin-bottom:12px}
+.figure{position:relative;display:flex;align-items:center;justify-content:space-between}
+.node{position:relative;display:grid;justify-items:center;gap:12px;font:22px Consolas,monospace;color:#d6ffe9}
+.node i{position:relative;display:block;width:28px;height:28px;border:2px solid var(--green-b);background:var(--bg2);border-radius:50%;box-shadow:0 0 0 6px rgba(34,197,94,.12)}
+.node i:after{content:'';position:absolute;inset:7px;border-radius:50%;background:var(--green)}
+.figure:before{content:'';position:absolute;top:13px;left:5%;right:5%;height:2px;background:var(--green-d)}
+.bars{display:grid;gap:22px}.reading{display:grid;grid-template-columns:112px 1fr 192px;align-items:center;gap:14px;font:22px Consolas,monospace;color:#d6ffe9}
+.reading b{font-weight:500}.reading .track{height:16px}.note{font:18px Consolas,monospace;color:var(--mute)}
+
+    .matrix{display:grid;grid-template-columns:repeat(21,1fr);gap:5px}
+    .matrix i{height:16px;border:1px solid var(--mute);border-radius:2px}
+    .matrix .filled{background:var(--green);border-color:var(--green)}
+    .key{margin-top:14px;color:#cfeee0;font:22px Consolas,monospace}
+    </style><body>
+  <div class="dots"></div><div class="scan"></div>
+  <div class="corner c1"></div><div class="corner c2"></div>
+  <div class="corner c3"></div><div class="corner c4"></div>
+  <main class="wrap"><div><div class="kicker"><i class="dot"></i>Выборка обзоров</div><h1>43 ИЗ 83<span class="g">ХОСТИНГОВ</span></h1></div><div><div class="matrix"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="key">Могут потерять место без одного обзора</div></div></main></body></html>
